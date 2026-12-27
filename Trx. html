@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elon Wallet | Investment Dashboard</title>
+
+<!-- Bootstrap 5 + Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #070910;
+  --bg2: #0c1018;
+  --panel: #121722;
+  --panel2: #171d2b;
+  --gold: #d9b45b;
+  --gold2: #f0d58c;
+  --text: #f5f6f8;
+  --muted: #8f98a8;
+  --border: rgba(255,255,255,.08);
+  --green: #42c995;
+  --red: #e58d8d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(217,180,91,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(66,201,149,.06), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+/* ============ LOGIN ============ */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-screen::before {
+  content: "";
+  position: absolute;
+  width: 620px; height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217,180,91,.18), transparent 65%);
+  top: -220px; right: -180px;
+  filter: blur(10px);
+  animation: float 9s ease-in-out infinite alternate;
+}
+.login-screen::after {
+  content: "";
+  position: absolute;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(66,201,149,.12), transparent 65%);
+  bottom: -180px; left: -140px;
+  filter: blur(10px);
+  animation: float 11s ease-in-out infinite alternate-reverse;
+}
+@keyframes float {
+  from { transform: translateY(0) }
+  to   { transform: translateY(22px) }
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  background: linear-gradient(180deg, rgba(23,29,43,.95), rgba(18,23,34,.95));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 40px;
+  box-shadow: 0 30px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.04);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.brand-icon {
+  width: 44px; height: 44px;
+  display: grid;
+  place-items: center;
+  color: #17130a;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  border-radius: 13px;
+  font-size: 22px;
+  font-weight: 900;
+  box-shadow: 0 8px 24px rgba(217,180,91,.35);
+}
+
+.gold { color: var(--gold); }
+
+.login-card h1 {
+  font-size: 26px;
+  margin: 34px 0 6px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+  margin-bottom: 26px;
+}
+
+.field { margin-bottom: 18px; }
+
+.field label {
+  display: block;
+  font-size: 12.5px;
+  color: #c7ccd5;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.field .input-wrap { position: relative; }
+
+.field input {
+  width: 100%;
+  padding: 14px 46px 14px 15px;
+  color: white;
+  background: #0b0f17;
+  border: 1px solid #2a3140;
+  border-radius: 11px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.field input::placeholder { color: #5d6678; }
+.field input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217,180,91,.15);
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 10px; top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  padding: 6px;
+  line-height: 1;
+}
+.toggle-pw:hover { color: var(--gold2); }
+
+.primary-btn {
+  width: 100%;
+  border: 0;
+  padding: 14px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  color: #17130a;
+  font-weight: 800;
+  margin-top: 8px;
+  transition: filter .15s, transform .05s;
+  box-shadow: 0 10px 26px rgba(217,180,91,.25);
+}
+.primary-btn:hover { filter: brightness(1.08); }
+.primary-btn:active { transform: translateY(1px); }
+
+.login-note {
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+.login-error {
+  display: none;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(229,141,141,.10);
+  border: 1px solid rgba(229,141,141,.30);
+  color: #f2a8a8;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.login-error.show { display: block; }
+
+/* ============ DASHBOARD ============ */
+.dashboard { display: none; min-height: 100vh; }
+
+.sidebar {
+  width: 250px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #0d111a;
+  border-right: 1px solid var(--border);
+  padding: 26px 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .brand { margin: 0 8px 36px; }
+
+.nav-label {
+  color: #6b7486;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  padding: 0 12px;
+  margin: 22px 0 10px;
+}
+
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin: 4px 0;
+  border: 0;
+  border-radius: 10px;
+  color: #aeb5c2;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+  transition: background .15s, color .15s;
+  position: relative;
+}
+
+.nav-btn i { font-size: 16px; }
+
+.nav-btn:hover { color: var(--gold2); background: rgba(217,180,91,.07); }
+
+.nav-btn.active {
+  color: var(--gold2);
+  background: rgba(217,180,91,.12);
+}
+.nav-btn.active::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 22%; bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(var(--gold2), var(--gold));
+}
+
+.sidebar-bottom { margin-top: auto; padding-top: 12px; }
+
+.logout { color: #e58d8d; }
+.logout:hover { color: #ff9d9d; background: rgba(229,141,141,.10); }
+
+.main {
+  margin-left: 250px;
+  padding: 30px;
+  max-width: 1600px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.topbar h1 { font-size: 24px; margin: 0 0 6px; font-weight: 800; letter-spacing: -.3px; }
+.topbar p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  padding: 8px 14px 8px 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.avatar {
+  width: 36px; height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3a3020, #2a2216);
+  color: var(--gold2);
+  font-weight: 800;
+  font-size: 13px;
+  border: 1px solid rgba(217,180,91,.3);
+}
+
+/* Notice / countdown banner */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217,180,91,.18), transparent 45%),
+    linear-gradient(180deg, rgba(217,180,91,.10), rgba(217,180,91,.03));
+  border: 1px solid rgba(217,180,91,.28);
+}
+
+.notice-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gold2);
+}
+.notice-title i { font-size: 18px; }
+
+.notice-sub {
+  color: #cdbf94;
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.countdown {
+  display: flex;
+  gap: 10px;
+}
+
+.cd-box {
+  min-width: 62px;
+  text-align: center;
+  background: rgba(0,0,0,.30);
+  border: 1px solid rgba(217,180,91,.25);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.cd-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gold2);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-label {
+  font-size: 9.5px;
+  color: #b6a97f;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  min-width: 0;
+  transition: border-color .15s, transform .15s;
+}
+.card:hover { border-color: rgba(217,180,91,.22); transform: translateY(-1px); }
+
+.balance-card {
+  grid-column: span 2;
+  background:
+    radial-gradient(circle at 95% 5%, rgba(217,180,91,.20), transparent 40%),
+    linear-gradient(180deg, #131927, #0f141f);
+  border-color: rgba(217,180,91,.16);
+}
+
+.card-label {
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: .2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-label i { color: var(--gold); font-size: 14px; }
+
+.balance {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  margin: 14px 0 6px;
+  letter-spacing: -1.2px;
+}
+
+.balance-caption,
+.metric-caption {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.metric {
+  font-size: 28px;
+  font-weight: 750;
+  margin: 16px 0 6px;
+  letter-spacing: -.5px;
+}
+
+.positive { color: var(--green); }
+
+.section {
+  margin-top: 26px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: 16.5px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -.1px;
+}
+
+.section-heading span {
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 4px 10px;
+  background: rgba(255,255,255,.04);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 490px;
+}
+
+th {
+  color: #858e9e;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+}
+
+td {
+  padding: 15px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: rgba(255,255,255,.02); }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: #e4c779;
+  background: rgba(217,180,91,.10);
+  border: 1px solid rgba(217,180,91,.22);
+  font-size: 11px;
+  font-weight: 600;
+}
+.status::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* Invest form */
+.investment-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.investment-form input,
+.investment-form select {
+  width: 100%;
+  background: #0b0f17;
+  color: white;
+  border: 1px solid #2a3140;
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 8px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.investment-form input:focus,
+.investment-form select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217,180,91,.13);
+}
+
+.investment-form label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.investment-form button { grid-column: span 2; }
+
+.page { display: none; }
+.page.active { display: block; animation: fade .25s ease; }
+@keyframes fade {
+  from { opacity: 0; transform: translateY(4px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+
+.chart {
+  width: 100%;
+  height: 180px;
+  margin-top: 14px;
+}
+.chart svg { width: 100%; height: 100%; }
+
+.mobile-brand { display: none; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sidebar { width: 210px; }
+  .main { margin-left: 210px; padding: 24px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    gap: 5px;
+    flex-direction: row;
+  }
+  .sidebar .brand { margin: 0 12px 0 0; }
+  .sidebar .brand span:last-child { display: none; }
+  .nav-label, .sidebar-bottom { display: none; }
+  .nav-btn { width: auto; white-space: nowrap; padding: 10px 12px; }
+  .nav-btn.active::before { display: none; }
+  .main { margin: 0; padding: 20px 15px; }
+  .grid { grid-template-columns: 1fr; }
+  .balance-card { grid-column: span 1; }
+  .topbar { align-items: flex-start; }
+  .profile { font-size: 0; padding: 6px; }
+  .investment-form { grid-template-columns: 1fr; }
+  .investment-form button { grid-column: span 1; }
+  .login-card { padding: 28px; }
+  .countdown { gap: 6px; }
+  .cd-box { min-width: 54px; padding: 6px 8px; }
+  .cd-num { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-icon">E</div>
+      <span>ELON <span class="gold">WALLET</span></span>
+    </div>
+
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to access your wallet dashboard and investment overview.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <input id="username" type="text" placeholder="Enter your username" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" class="toggle-pw" aria-label="Show password" onclick="togglePassword(this)">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+      </div>
+
+      <button class="primary-btn" type="submit">Sign In</button>
+
+      <div class="login-error" id="loginError">
+        <i class="bi bi-exclamation-circle me-1"></i>
+        Incorrect username or password. Please try again.
+      </div>
+    </form>
+
+    <p class="login-note">Secure access · Demo environment</p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">E</div>
+      <span>ELON <span class="gold">WALLET</span></span>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+    <button class="nav-btn active" onclick="showPage('overview',this)"><i class="bi bi-grid-1x2"></i> Overview</button>
+    <button class="nav-btn" onclick="showPage('portfolio',this)"><i class="bi bi-pie-chart"></i> Portfolio</button>
+    <button class="nav-btn" onclick="showPage('invest',this)"><i class="bi bi-plus-circle"></i> Invest</button>
+    <button class="nav-btn" onclick="showPage('activity',this)"><i class="bi bi-arrow-up-right-circle"></i> Activity</button>
+
+    <div class="nav-label">ACCOUNT</div>
+    <button class="nav-btn" onclick="showPage('account',this)"><i class="bi bi-gear"></i> Account</button>
+
+    <div class="sidebar-bottom">
+      <button class="nav-btn logout" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Investment Overview</h1>
+        <p>Welcome back, Tereza Torzecki.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar">TT</div>
+        <span>Wallet Account</span>
+      </div>
+    </div>
+
+    <!-- WITHDRAWAL NOTICE + COUNTDOWN -->
+    <div class="notice">
+      <div>
+        <div class="notice-title">
+          <i class="bi bi-exclamation-triangle"></i>
+          Withdrawal Notice
+        </div>
+        <div class="notice-sub">
+          Withdrawal window closes on <strong>31st of this month at 23:59</strong>. After this, the next window opens next month.
+        </div>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-label">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-label">Hrs</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-label">Min</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-label">Sec</div></div>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="page active" id="overview">
+      <div class="grid">
+
+        <div class="card balance-card">
+          <div class="card-label"><i class="bi bi-wallet2"></i> Available Wallet Balance</div>
+          <div class="balance">€7,300.00</div>
+          <div class="balance-caption">Displayed balance · EUR</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label"><i class="bi bi-graph-up-arrow"></i> Recorded Investments</div>
+          <div class="metric">€100.00</div>
+          <div class="metric-caption">2 supplied investment entries</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label"><i class="bi bi-currency-euro"></i> Account Currency</div>
+          <div class="metric">EUR</div>
+          <div class="metric-caption">Euro wallet display</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label"><i class="bi bi-list-check"></i> Investment Records</div>
+          <div class="metric">02</div>
+          <div class="metric-caption">Entries listed below</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-heading">
+          <h2>Investment Activity</h2>
+          <span>Supplied records</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Investment</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Record Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Investment Entry 01</td>
+                <td>02-11-2026</td>
+                <td>€50.00</td>
+                <td><span class="status">Active</span></td>
+              </tr>
+              <tr>
+                <td>Investment Entry 02</td>
+                <td>10-11-2026</td>
+                <td>€50.00</td>
+                <td><span class="status">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-heading">
+          <h2>Portfolio Performance</h2>
+          <span>Chart not activated</span>
+        </div>
+
+        <div class="chart">
+          <svg viewBox="0 0 700 170" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d9b45b" stop-opacity=".30"/>
+                <stop offset="100%" stop-color="#d9b45b" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 135 C70 120 85 130 140 100 S230 115 280 80 S370 100 420 65 S520 75 570 40 S650 55 700 20 L700 170 L0 170 Z"
+              fill="url(#chartFill)"/>
+            <path d="M0 135 C70 120 85 130 140 100 S230 115 280 80 S370 100 420 65 S520 75 570 40 S650 55 700 20"
+              fill="none" stroke="#d9b45b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="metric-caption"></p>
+      </div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div class="page" id="portfolio">
+      <div class="section">
+        <div class="section-heading">
+          <h2>Portfolio Summary</h2>
+          <span>EUR</span>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="card-label"><i class="bi bi-wallet2"></i> Displayed Wallet Balance</div>
+            <div class="metric">€7,300.00</div>
+          </div>
+          <div class="card">
+            <div class="card-label"><i class="bi bi-graph-up-arrow"></i> Recorded Investment Total</div>
+            <div class="metric">€100.00</div>
+          </div>
+          <div class="card">
+            <div class="card-label"><i class="bi bi-list-check"></i> Investment Entries</div>
+            <div class="metric">2</div>
+          </div>
+        </div>
+        <p class="metric-caption" style="margin-top:20px"></p>
+      </div>
+    </div>
+
+    <!-- INVEST -->
+    <div class="page" id="invest">
+      <div class="section">
+        <div class="section-heading">
+          <h2>Investment Enquiry</h2>
+          <span></span>
+        </div>
+        <p class="subtitle">successful.</p>
+
+        <form class="investment-form" onsubmit="previewInvestment(event)">
+          <div>
+            <label>Investment Amount (€)</label>
+            <input type="number" min="1" placeholder="Enter amount" required>
+          </div>
+          <div>
+            <label>Investment Category</label>
+            <select required>
+              <option value="">Select category</option>
+              <option>Long-term investment</option>
+              <option>Portfolio investment</option>
+              <option>Digital assets</option>
+            </select>
+          </div>
+          <button class="primary-btn" type="submit">Preview Enquiry</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ACTIVITY -->
+    <div class="page" id="activity">
+      <div class="section">
+        <div class="section-heading">
+          <h2>Account Activity</h2>
+          <span>Investment records</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Investment Entry 01</td>
+                <td>02-11-2026</td>
+                <td>€50.00</td>
+                <td><span class="status">Activated</span></td>
+              </tr>
+              <tr>
+                <td>Investment Entry 02</td>
+                <td>10-11-2026</td>
+                <td>€50.00</td>
+                <td><span class="status">Activated</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT -->
+    <div class="page" id="account">
+      <div class="section">
+        <div class="section-heading">
+          <h2>Account Information</h2>
+          <span>Personal profile</span>
+        </div>
+        <p class="card-label">Platform</p>
+        <p>Elon Wallet</p>
+        <p class="card-label">Display Currency</p>
+        <p>Euro (€)</p>
+        <p class="card-label">Account Type</p>
+        <p>Personal account</p>
+        <p class="card-label">Security</p>
+        <p class="metric-caption"></p>
+      </div>
+    </div>
+
+    <p class="login-note">
+      Elon Wallet · dashboard for review.
+    </p>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ---------- LOGIN (validated) ---------- */
+const VALID_USERNAME = "Tereza";
+const VALID_PASSWORD = "Torzecki";
+
+const loginForm = document.getElementById("loginForm");
+const loginError = document.getElementById("loginError");
+
+loginForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  loginError.classList.remove("show");
+
+  if (!username || !password) {
+    loginError.textContent = "Please enter your username and password.";
+    loginError.classList.add("show");
+    return;
+  }
+
+  if (username !== VALID_USERNAME || password !== VALID_PASSWORD) {
+    loginError.innerHTML =
+      '<i class="bi bi-exclamation-circle me-1"></i> Incorrect username or password. Please try again.';
+    loginError.classList.add("show");
+    return;
+  }
+
+  // Demo-only access. This is NOT real authentication.
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  startCountdown();
+});
+
+function logout() {
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+  document.getElementById("loginForm").reset();
+  loginError.classList.remove("show");
+}
+
+function showPage(pageId, button) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-btn").forEach(nav => {
+    nav.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+  button.classList.add("active");
+
+  const titles = {
+    overview: "Investment Overview",
+    portfolio: "My Portfolio",
+    invest: "Investment Enquiry",
+    activity: "Account Activity",
+    account: "Account Settings"
+  };
+
+  document.getElementById("pageTitle").textContent = titles[pageId];
+}
+
+function previewInvestment(event) {
+  event.preventDefault();
+  alert(
+    "get in touch with the Agent."
+  );
+}
+
+/* ---------- PASSWORD TOGGLE ---------- */
+function togglePassword(btn) {
+  const input = document.getElementById("password");
+  const icon = btn.querySelector("i");
+  if (input.type === "password") {
+    input.type = "text";
+    icon.classList.replace("bi-eye", "bi-eye-slash");
+  } else {
+    input.type = "password";
+    icon.classList.replace("bi-eye-slash", "bi-eye");
+  }
+}
+
+/* ---------- WITHDRAWAL COUNTDOWN ---------- */
+let cdTimer = null;
+
+function getDeadline() {
+  const now = new Date();
+  let year = now.getFullYear();
+  let month = now.getMonth();
+
+  let deadline = new Date(year, month, 31, 23, 59, 59, 999);
+
+  if (now > deadline) {
+    month += 1;
+    deadline = new Date(year, month, 31, 23, 59, 59, 999);
+  }
+
+  return deadline;
+}
+
+function startCountdown() {
+  const deadline = getDeadline();
+  const els = {
+    d: document.getElementById("cdDays"),
+    h: document.getElementById("cdHours"),
+    m: document.getElementById("cdMins"),
+    s: document.getElementById("cdSecs")
+  };
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  function tick() {
+    const now = Date.now();
+    let diff = deadline.getTime() - now;
+
+    if (diff <= 0) {
+      els.d.textContent = "00";
+      els.h.textContent = "00";
+      els.m.textContent = "00";
+      els.s.textContent = "00";
+      return;
+    }
+
+    const days = Math.floor(diff / 86400000);
+    diff -= days * 86400000;
+    const hours = Math.floor(diff / 3600000);
+    diff -= hours * 3600000;
+    const mins = Math.floor(diff / 60000);
+    diff -= mins * 60000;
+    const secs = Math.floor(diff / 1000);
+
+    els.d.textContent = pad(days);
+    els.h.textContent = pad(hours);
+    els.m.textContent = pad(mins);
+    els.s.textContent = pad(secs);
+  }
+
+  tick();
+  if (cdTimer) clearInterval(cdTimer);
+  cdTimer = setInterval(tick, 1000);
+}
+
+// Start when dashboard becomes visible (in case user refreshes mid-session)
+if (document.getElementById("dashboard").style.display === "block") {
+  startCountdown();
+}
+</script>
+
+</body>
+</html>
